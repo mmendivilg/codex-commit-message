@@ -1,0 +1,95 @@
+{
+  "name": "codex-commit-message",
+  "displayName": "Codex Commit Message",
+  "description": "Generate a staged-change commit message using your local Codex ChatGPT login.",
+  "version": "0.1.0",
+  "publisher": "personal-dev-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexCommit.generate",
+        "title": "Codex: Generate Commit Message",
+        "icon": "$(sparkle)",
+        "enablement": "isWorkspaceTrusted && !codexCommit.busy"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "codexCommit.generate",
+          "when": "scmProvider == git",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Codex Commit Message",
+      "properties": {
+        "codexCommit.cliPath": {
+          "type": "string",
+          "default": "codex",
+          "scope": "machine",
+          "description": "Codex executable name or absolute path. Requires Codex CLI with --ignore-user-config support."
+        },
+        "codexCommit.style": {
+          "type": "string",
+          "enum": [
+            "plain",
+            "conventional"
+          ],
+          "default": "plain",
+          "description": "Commit message style."
+        },
+        "codexCommit.instructions": {
+          "type": "string",
+          "default": "",
+          "description": "Additional message preferences, for example language or subject length."
+        },
+        "codexCommit.timeoutSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 15,
+          "maximum": 600,
+          "description": "Maximum generation time before cancellation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test": "npm run compile && node --test test/core.test.cjs",
+    "package": "npm run compile && vsce package",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mmendivilg/codex-commit-message.git"
+  },
+  "homepage": "https://github.com/mmendivilg/codex-commit-message#readme",
+  "bugs": {
+    "url": "https://github.com/mmendivilg/codex-commit-message/issues"
+  }
+}
