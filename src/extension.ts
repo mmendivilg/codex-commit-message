@@ -49,7 +49,7 @@ export function activate(context: vscode.ExtensionContext): void {
           if (!diff.trim()) { void vscode.window.showInformationMessage('Stage some changes before generating a commit message.'); return; }
           const message = await generate({
             cli: config.get<string>('cliPath', 'codex'), diff,
-            style: config.get<string>('style', 'plain'), instructions: config.get<string>('instructions', ''),
+            style: config.get<string>('style', 'conventional'), instructions: config.get<string>('instructions', ''),
             timeout: Math.max(15, Math.min(600, config.get<number>('timeoutSeconds', 120))) * 1000,
             signal: controller.signal,
           });

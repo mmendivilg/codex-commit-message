@@ -13,10 +13,28 @@ The extension uses the saved ChatGPT login and your plan's Codex usage limits. I
 
 If you have multiple repositories, the toolbar's repository is used when supplied by VS Code; otherwise the selected repository is used or you are prompted to choose.
 
+## Message format
+
+A focused feature or change produces one concise line:
+
+```text
+feat: add CSV export
+```
+
+Independent changes produce one line each, separated by a blank line:
+
+```text
+feat: add CSV export
+
+fix: preserve the selected theme after restart
+```
+
+Related implementation details, tests, and docs are summarized together. Messages have no extra body, bullets, or headings. Custom instructions can override these preferences.
+
 ## Settings
 
 - **Codex Commit: Cli Path** (`codexCommit.cliPath`): `codex`, or the full executable path if VS Code cannot find it. The extension searches PATH, common install directories, and NVM installations automatically. The CLI must support `exec --ignore-user-config` (tested with 0.177.4).
-- **Codex Commit: Style**: plain or Conventional Commits.
+- **Codex Commit: Style**: Conventional Commits by default (`feat:`, `fix:`, `docs:`, etc.); plain text is also available.
 - **Codex Commit: Instructions**: optional preferences such as language, tone, or subject length.
 - **Codex Commit: Timeout Seconds**: 120 by default. You can also cancel from the progress notification.
 
@@ -43,7 +61,7 @@ Open this folder in VS Code and press **F5** to launch a separate Extension Deve
 After editing, run `npm test` and `npm run package`, then install the resulting package:
 
 ```sh
-code --install-extension codex-commit-message-0.1.0.vsix --force
+code --install-extension codex-commit-message-0.1.1.vsix --force
 ```
 
 Run **Developer: Reload Window** in your regular VS Code window to load the updated extension. When changing the version with `npm version patch --no-git-tag-version`, use the new version in the VSIX filename. Commit and push your source changes normally; pushing alone does not update the installed extension.

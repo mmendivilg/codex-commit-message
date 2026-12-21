@@ -2,7 +2,7 @@
   "name": "codex-commit-message",
   "displayName": "Codex Commit Message",
   "description": "Generate a staged-change commit message using your local Codex ChatGPT login.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "personal-dev-tools",
   "license": "MIT",
   "engines": {
@@ -54,8 +54,8 @@
             "plain",
             "conventional"
           ],
-          "default": "plain",
-          "description": "Commit message style."
+          "default": "conventional",
+          "description": "Prefix each concise change line with feat:, fix:, docs:, etc., or use plain text."
         },
         "codexCommit.instructions": {
           "type": "string",
