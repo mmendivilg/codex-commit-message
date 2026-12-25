@@ -116,6 +116,11 @@ export async function generate(options: {
     const output = join(cwd, 'message.txt');
     await run(cli, [
       'exec', '--ignore-user-config', '--ephemeral', '--sandbox', 'read-only',
+      '--model', 'gpt-6-luna', '--effort', 'none',
+      '--enable', 'fast_mode', '--service-tier', 'fast',
+      '--verbosity', 'low', '--reasoning-summary', 'none',
+      '--no-read-memories', '--no-subagents', '--web-search', 'disabled',
+      '--disable', 'plugins',
       '--skip-git-repo-check', '--color', 'never', '--output-last-message', output, '-',
     ], { cwd, env, signal: options.signal, timeout: options.timeout,
       input: makePrompt(options.diff, options.style, options.instructions) });

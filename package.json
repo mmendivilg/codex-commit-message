@@ -2,7 +2,7 @@
   "name": "codex-commit-message",
   "displayName": "Codex Commit Message",
   "description": "Generate a staged-change commit message using your local Codex ChatGPT login.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "personal-dev-tools",
   "license": "MIT",
   "engines": {
@@ -46,7 +46,7 @@
           "type": "string",
           "default": "codex",
           "scope": "machine",
-          "description": "Codex executable name or absolute path. Requires Codex CLI with --ignore-user-config support."
+          "description": "Codex executable name or absolute path. Requires Codex CLI 0.180.0 or later for the low-latency generation flags."
         },
         "codexCommit.style": {
           "type": "string",

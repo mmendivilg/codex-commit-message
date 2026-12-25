@@ -59,6 +59,14 @@ fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'docs: explain se
   assert.equal(calls.length, 2);
   assert.ok(calls[1].args.includes('--ignore-user-config'));
   assert.ok(calls[1].args.includes('read-only'));
+  const args = calls[1].args;
+  for (const [flag, value] of [
+    ['--model', 'gpt-6-luna'], ['--effort', 'none'], ['--service-tier', 'fast'],
+    ['--enable', 'fast_mode'], ['--verbosity', 'low'], ['--reasoning-summary', 'none'],
+    ['--web-search', 'disabled'], ['--disable', 'plugins'],
+  ]) assert.equal(args[args.indexOf(flag) + 1], value, flag);
+  assert.ok(args.includes('--no-read-memories'));
+  assert.ok(args.includes('--no-subagents'));
   assert.equal(calls[1].api, undefined);
   assert.equal(calls[1].codexApi, undefined);
   await assert.rejects(fs.stat(calls[1].cwd), /ENOENT/);

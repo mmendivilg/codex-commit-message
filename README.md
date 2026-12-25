@@ -13,6 +13,12 @@ The extension uses the saved ChatGPT login and your plan's Codex usage limits. I
 
 If you have multiple repositories, the toolbar's repository is used when supplied by VS Code; otherwise the selected repository is used or you are prompted to choose.
 
+## Generation speed
+
+Generation explicitly uses **GPT-6 Luna**, a model intended for focused summarization tasks, with **reasoning disabled** (`--effort none`) and **Fast mode** (`--service-tier fast`). Output verbosity is low, reasoning summaries are off, and web search, memory reads, subagents, and plugins are disabled for this request. These options apply only to the extension's child process; your regular Codex settings stay unchanged.
+
+Fast mode may consume your subscription allowance faster than Standard. Availability and actual latency depend on your account and server load; this is a low-latency configuration, not a guarantee of the fastest response on every request. If your account no longer supports this model or configuration, generation reports the CLI error instead of silently switching models or billing methods.
+
 ## Message format
 
 A focused feature or change produces one concise line:
@@ -33,7 +39,7 @@ Related implementation details, tests, and docs are summarized together. Message
 
 ## Settings
 
-- **Codex Commit: Cli Path** (`codexCommit.cliPath`): `codex`, or the full executable path if VS Code cannot find it. The extension searches PATH, common install directories, and NVM installations automatically. The CLI must support `exec --ignore-user-config` (tested with 0.177.4).
+- **Codex Commit: Cli Path** (`codexCommit.cliPath`): `codex`, or the full executable path if VS Code cannot find it. The extension searches PATH, common install directories, and NVM installations automatically. Requires Codex CLI 0.180.0 or later (tested with 0.180.0).
 - **Codex Commit: Style**: Conventional Commits by default (`feat:`, `fix:`, `docs:`, etc.); plain text is also available.
 - **Codex Commit: Instructions**: optional preferences such as language, tone, or subject length.
 - **Codex Commit: Timeout Seconds**: 120 by default. You can also cancel from the progress notification.
@@ -61,7 +67,7 @@ Open this folder in VS Code and press **F5** to launch a separate Extension Deve
 After editing, run `npm test` and `npm run package`, then install the resulting package:
 
 ```sh
-code --install-extension codex-commit-message-0.1.1.vsix --force
+code --install-extension codex-commit-message-0.1.2.vsix --force
 ```
 
 Run **Developer: Reload Window** in your regular VS Code window to load the updated extension. When changing the version with `npm version patch --no-git-tag-version`, use the new version in the VSIX filename. Commit and push your source changes normally; pushing alone does not update the installed extension.
